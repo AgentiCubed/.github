@@ -1,0 +1,176 @@
+<svg id="motion" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1120 356" width="1120" height="356" role="img" aria-labelledby="title desc">
+  <title id="title">Agentic³ · Neural Network Forensics</title>
+  <desc id="desc">An illustration of a signal crossing six layers of a neural network, from cyan to violet.</desc>
+  <style>
+    /* Only the #motion variant requested by the README opts in to animation. */
+    .pulse { opacity: 0 }
+    .spark { opacity: .78 }
+    @media (prefers-reduced-motion: no-preference) {
+      :target .pulse { animation: transmit 8s linear infinite }
+      :target .spark { animation: activate 8s ease-in-out infinite backwards }
+    }
+    @keyframes transmit {
+      0% { stroke-dashoffset: 7; opacity: 0 }
+      7%, 68% { opacity: .92 }
+      78%, 100% { stroke-dashoffset: -100; opacity: 0 }
+    }
+    @keyframes activate {
+      0%, 17%, 100% { opacity: .32 }
+      5% { opacity: 1 }
+    }
+    @media (max-width: 560px) {
+      #network { transform: translate(220px, 35px) scale(.8) }
+      #wordmark { transform: translate(-25px, -78px) scale(1.49) }
+    }
+  </style>
+  <defs>
+    <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="392" x2="1072">
+      <stop stop-color="#00fff0"/>
+      <stop offset=".26" stop-color="#04dbff"/>
+      <stop offset=".5" stop-color="#528eff"/>
+      <stop offset=".76" stop-color="#a264ff"/>
+      <stop offset="1" stop-color="#f272ff"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#fff"/>
+      <stop offset=".44" stop-color="#fff" stop-opacity=".41"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spark">
+      <stop stop-color="#fff"/>
+      <stop offset=".07" stop-color="white"/>
+      <stop offset=".17" stop-color="white" stop-opacity=".54"/>
+      <stop offset=".35" stop-color="white" stop-opacity=".19"/>
+      <stop offset=".63" stop-color="white" stop-opacity=".05"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="aura" maskUnits="userSpaceOnUse" x="-1" y="-1" width="2" height="2">
+      <circle r="1" fill="url(#haze)"/>
+    </mask>
+    <mask id="emission" maskUnits="userSpaceOnUse" x="-20" y="-20" width="40" height="40">
+      <circle r="20" fill="url(#spark)"/>
+    </mask>
+    <pattern id="dust" patternUnits="userSpaceOnUse" width="253" height="187">
+      <path d="M4 28h.1M93 57h.1M137 144h.1M229 50h.1M81 132h.1M125 3h.1M17 106h.1M191 170h.1M48 66h.1M189 94h.1"
+            stroke="#b7c9ff" stroke-width="1.3" stroke-linecap="round" opacity=".28"/>
+    </pattern>
+
+    <!-- One square sampling grid, projected into six oblique planes. -->
+    <path id="rows" d="M0 0h144 M0 8h144 M0 16h144 M0 24h144 M0 32h144 M0 40h144 M0 48h144 M0 56h144 M0 64h144 M0 72h144 M0 80h144 M0 88h144 M0 96h144 M0 104h144 M0 112h144 M0 120h144 M0 128h144 M0 136h144 M0 144h144"/>
+    <g id="plane" transform="matrix(1 .5 .0625 1 0 0)" fill="none" stroke="currentColor">
+      <g stroke-width=".58" opacity=".19">
+        <use xlink:href="#rows"/>
+        <use xlink:href="#rows" transform="matrix(0 1 1 0 0 0)"/>
+      </g>
+      <use xlink:href="#rows" stroke-width="1.65" stroke-dasharray=".01 7.99" stroke-linecap="round" opacity=".69"/>
+    </g>
+    <g id="light">
+      <circle r="20" fill="currentColor" mask="url(#emission)"/>
+      <circle r="2.45" fill="currentColor"/>
+      <circle r="1.66" fill="#fff"/>
+    </g>
+    <g id="focus">
+      <use xlink:href="#light" transform="scale(2.6)" opacity=".95"/>
+      <path d="M0 -24L.7 -.7 26 0 .7 .7 0 24 -.7 .7 -26 0 -.7 -.7Z" fill="currentColor" opacity=".8"/>
+    </g>
+    <g id="pinpoints" fill="currentColor">
+      <circle cx="9" cy="20" r="1.4"/><circle cx="20" cy="72" r="1.7"/>
+      <circle cx="42" cy="52" r="1.4"/><circle cx="54" cy="120" r="1.8"/>
+      <circle cx="79.5" cy="156" r="1.4"/><circle cx="83" cy="88" r="1.6"/>
+      <circle cx="120.5" cy="68" r="1.4"/><circle cx="143" cy="180" r="1.65"/>
+      <circle cx="88.5" cy="52" r="1.3"/><circle cx="111" cy="164" r="1.6"/>
+    </g>
+    <g id="cluster">
+      <use xlink:href="#pinpoints"/>
+      <use xlink:href="#light" x="10" y="36"/>
+      <use xlink:href="#light" x="31" y="124"/>
+      <use xlink:href="#light" x="65.5" y="56"/>
+      <use xlink:href="#light" x="72" y="160"/>
+      <use xlink:href="#light" x="100" y="112"/>
+      <use xlink:href="#light" x="125.5" y="148"/>
+      <use xlink:href="#light" x="143.5" y="188"/>
+    </g>
+    <g id="constellation">
+      <use xlink:href="#pinpoints" transform="translate(153 216) rotate(180)"/>
+      <use xlink:href="#light" x="18.5" y="48"/>
+      <use xlink:href="#light" x="39.5" y="136"/>
+      <use xlink:href="#light" x="60.5" y="100"/>
+      <use xlink:href="#light" x="93" y="124"/>
+      <use xlink:href="#light" x="98" y="80"/>
+      <use xlink:href="#light" x="104" y="176"/>
+      <use xlink:href="#light" x="140" y="132"/>
+    </g>
+    <path id="signal" pathLength="100" d="M419 207 C474 165 521 284 580 229 S600 135 657.5 155 S736 228 796 189 S820 146 858.5 123 S973 162 1048.5 113"/>
+  </defs>
+
+  <rect width="1120" height="356" fill="#010208"/>
+  <rect width="1120" height="356" fill="url(#dust)"/>
+  <g id="network">
+    <g opacity=".17">
+      <circle r="1" mask="url(#aura)" fill="#00c7d9" transform="translate(490 220) scale(350 240)"/>
+      <circle r="1" mask="url(#aura)" fill="#384df6" transform="translate(742 179) scale(290 227)"/>
+      <circle r="1" mask="url(#aura)" fill="#a329e3" transform="translate(988 129) scale(275 230)"/>
+    </g>
+    <g fill="none" stroke="url(#spectrum)" stroke-width=".8" stroke-linecap="round">
+      <path opacity=".33" d="M392 147 Q469 143 512.5 141 T693.5 143 T857 132 T1040 101
+        M413 235 C512 134 545 270 587 217 S670 112 738 109 S843 235 902 199 S1007 163 1040 101
+        M454 271 Q499 247 554.5 193 T671.5 131 T822 233 T975 227 T1048.5 113
+        M525.5 299 C541 255 592 168 634 143 S746 205 843.5 125 S935 105 1035 145
+        M392 147 Q480 191 580 229 T714 195 T858.5 123 T1082 153
+        M419 207 C452 174 508 211 587 217 S679 304 796 189 S866 100 930 151 T1035 145"/>
+      <path opacity=".21" d="M454 271 Q483 304 598 269 T698.5 243 T749 181 T958 115 T1035 145
+        M419 207 Q480 209 533.5 229 T659 179 T818 169 T948 83 T1082 153
+        M447.5 167 Q551 105 592 173 T664 241 T824 187 T935 105 T1046 197
+        M525.5 299 Q547 201 634 143 T749 181 T918 185 T1040 101
+        M419 207 Q528 147 592 173 T693.5 143 T818 169 T941 132 T1048.5 113
+        M392 147 Q446 152 512.5 141 T657.5 155 T790 217 T858.5 123 T1035 145
+        M482 223 Q493 212 587 217 T714 195 T796 189 T883 143 T1040 101
+        M454 271 Q460 240 580 229 T634 143 T749 181 T858.5 123 T1002.5 121"/>
+      <path opacity=".15" d="M392 147 C451 181 546 290 587 217 S627 105 657.5 155 S786 311 822 233 S947 85 1048.5 113
+        M413 235 C499 225 488 132 512.5 141 S636 248 698.5 243 S869 71 935 105 T1082 153
+        M482 223 Q567 143 592 173 T693.5 143 T796 189 T902 199 T1035 145
+        M419 207 Q463 262 598 269 T714 195 T818 169 T930 151 T1040 101
+        M447.5 167 Q569 290 634 143 T738 109 T818 169 T902 199 T1048.5 113
+        M392 147 Q473 248 554.5 193 T664 241 T790 217 T858.5 123 T1040 101"/>
+      <use xlink:href="#signal" opacity=".64" stroke-width="1.15"/>
+      <use xlink:href="#signal" class="pulse" stroke="#e5fcff" stroke-dasharray="7 100" stroke-width="1.95"/>
+    </g>
+    <!-- Each node brightens as the moving dash reaches it along the signal path. -->
+    <g transform="translate(382 111)" color="#00fff0">
+      <use xlink:href="#plane"/><use xlink:href="#cluster"/>
+      <use xlink:href="#light" x="37" y="96"/>
+      <use xlink:href="#focus" x="37" y="96" class="spark" style="animation-delay:-0.2s"/>
+    </g>
+    <g transform="translate(494 93)" color="#00dbff">
+      <use xlink:href="#plane"/><use xlink:href="#constellation"/>
+      <use xlink:href="#light" x="86" y="136"/>
+      <use xlink:href="#focus" x="86" y="136" class="spark" style="animation-delay:1.2s"/>
+    </g>
+    <g transform="translate(606 75)" color="#399dff">
+      <use xlink:href="#plane"/><use xlink:href="#cluster" transform="translate(153 216) rotate(180)"/>
+      <use xlink:href="#light" x="51.5" y="80"/>
+      <use xlink:href="#focus" x="51.5" y="80" class="spark" style="animation-delay:2.17s"/>
+    </g>
+    <g transform="translate(718 57)" color="#816dff">
+      <use xlink:href="#plane"/><use xlink:href="#cluster"/>
+      <use xlink:href="#light" x="78" y="132"/>
+      <use xlink:href="#focus" x="78" y="132" class="spark" style="animation-delay:3.37s"/>
+    </g>
+    <g transform="translate(830 39)" color="#b964ff">
+      <use xlink:href="#plane"/><use xlink:href="#constellation" transform="translate(153 216) rotate(180)"/>
+      <use xlink:href="#light" x="28.5" y="84"/>
+      <use xlink:href="#focus" x="28.5" y="84" class="spark" style="animation-delay:4.1s"/>
+    </g>
+    <g transform="translate(942 21)" color="#ed74ff">
+      <use xlink:href="#plane"/><use xlink:href="#constellation"/>
+      <use xlink:href="#light" x="106.5" y="92"/>
+      <use xlink:href="#focus" x="106.5" y="92" class="spark" style="animation-delay:5.64s"/>
+    </g>
+  </g>
+  <g id="wordmark" font-family="Arial, Helvetica, sans-serif">
+    <text x="46" y="166" font-weight="700" font-size="83" letter-spacing="-6" textLength="265" lengthAdjust="spacingAndGlyphs" fill="#fff">Agentic</text>
+    <text x="317" y="138" font-weight="700" font-size="47" fill="#8cf6ff">3</text>
+    <text x="50" y="213" font-size="23" textLength="292" lengthAdjust="spacingAndGlyphs" fill="#d7e2f2">Neural Network Forensics</text>
+  </g>
+</svg>
