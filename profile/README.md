@@ -1,7 +1,7 @@
 <a href="https://agenticubed.ai/">
   <picture>
-    <source media="(prefers-reduced-motion: no-preference)" srcset="./network.svg#motion">
-    <img src="./network.svg" width="100%" alt="Agentic³ · Neural Network Forensics">
+    <source media="(prefers-reduced-motion: no-preference)" srcset="./A3-orbit.gif">
+    <img src="./A3-still.png" width="100%" alt="AgentiCubed · A³ in a luminous cyan and violet orbit">
   </picture>
 </a>
 
