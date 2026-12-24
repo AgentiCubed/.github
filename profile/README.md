@@ -1,7 +1,9 @@
 <a href="https://agenticubed.ai/">
   <picture>
-    <source media="(prefers-reduced-motion: no-preference)" srcset="./A3-orbit.gif">
-    <img src="./A3-still.png" width="100%" alt="AgentiCubed · A³ in a luminous cyan and violet orbit">
+    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="./A3-orbit.gif">
+    <source media="(prefers-color-scheme: dark)" srcset="./A3-still.png">
+    <source media="(prefers-reduced-motion: no-preference)" srcset="./A3-light.gif">
+    <img src="./A3-light.png" width="100%" alt="AgentiCubed · A³ in a luminous cyan and violet orbit">
   </picture>
 </a>
 
